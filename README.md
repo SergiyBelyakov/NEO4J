@@ -1,74 +1,38 @@
-# Visual Cypher Builder 🔨
-The **Visual Cypher Builder** is a user-friendly tool that simplifies the process of building graph queries in Neo4j's Cypher language. With an intuitive drag-and-drop interface, it helps users — from beginners to experts — visually construct Cypher queries.  
+# Visual Cypher Builder (Python Rewrite) 🔨
 
-Whether you're just starting with graph databases or looking for a faster way to build complex queries, this tool bridges the gap between abstract syntax and intuitive design.
+This repository now contains a Python-first rewrite of the Visual Cypher Builder prototype.
 
-You can try the prototype in your browser: 
-👉 [Demo Environment](https://nielsdejong.nl/cypher-builder)
+## What was rewritten
+- Frontend rewritten to plain **HTML + JavaScript**.
+- Backend rewritten to **Python (Flask)**.
+- Core functionality preserved in simplified form:
+  - Visual block-based query composition.
+  - Cypher generation API (`/api/generate`).
+  - Wizard-like query hints.
+  - Query templates.
 
-## Main Features
-#### Build Queries Visually
-- Drag-and-drop blocks to create query components such as nodes, relationships, and clauses.
-- Rearrange and edit blocks to customize your query.  
+## Project Structure
 
-#### Smart Wizard Suggestions
-- Schema-aware guidance helps you select the next logical block.  
-- Offers context-sensitive suggestions to streamline query construction.
+- `py_builder/app.py` — Flask application, Cypher generation logic, wizard hint engine, template API.
+- `py_builder/templates/index.html` — Main UI page.
+- `py_builder/static/app.js` — Client-side block interactions and API calls.
+- `py_builder/static/styles.css` — Styling.
+- `requirements.txt` — Python dependencies.
 
-#### Templates for Learning
-- Explore pre-built queries to understand common Cypher patterns.  
-- Generate examples dynamically based on your graph schema.
+## Run locally
 
-#### Schema-Aware Design
-- Auto-generate nodes, relationships, and properties based on your database schema.  
-- Real-time sampling to provide accurate suggestions.  
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python py_builder/app.py
+```
 
+Then open:
 
-## Getting Started
-Follow these steps to run the project locally:  
+- <http://localhost:8000>
 
-1. Clone the repository and navigate to the project folder:
-   ```bash
-   git clone https://github.com/neo4j-labs/visual-cypher-builder
-   cd visual-cypher-builder
-   ```
+## Notes
 
-2. Install dependencies:
-   ```bash
-   yarn install
-   ```
-
-3. Start the development server:
-   ```bash
-   yarn run dev
-   ```
-
-4. Open your browser and navigate to:
-   [http://localhost:5173/](http://localhost:5173/)
-
-
-
-## Documentation
-Check out the blog post:  
-👉 [Visual Cypher Builder - Querying Neo4j for Everyone](https://medium.com/p/85cdbcd6dbb1/)
-
-
-## Feedback & Contributions  
-We’re eager to hear from you:
-
-- Join the community forums: [Neo4j Community](https://community.neo4j.com)  
-- Open an issue or submit a pull request on GitHub.  
-
-**Note:** This project is part of Neo4j Labs, an incubator for experimental tools. While not officially supported, feedback and suggestions are welcome.
-
-
-## Future Ideas 
-Ideas for future versions include:  
-- Advanced patterns with quantified path expressions.  
-- Live validation and syntax correction.  
-- Integrated query runner for visualizing results.  
-
-
-## License  
-This project is licensed under the [Apache 2.0](LICENSE) License.  
-
+This rewrite intentionally focuses on functional parity for the most important user flow (build blocks → generate query → receive next-step hints).
+Advanced React-specific behavior from the previous implementation (drag-and-drop, rich component ecosystem, editor integrations) can be reintroduced incrementally on top of this Python architecture.

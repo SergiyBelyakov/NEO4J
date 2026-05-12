@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visual Cypher Builder (Python rewrite)</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <header>
+    <h1>Visual Cypher Builder — Python Edition</h1>
+    <p>Drag-free simplified builder using Python + Flask + HTML/JS.</p>
+  </header>
+
+  <main class="grid">
+    <section>
+      <h2>Palette</h2>
+      <div class="chips">
+        {% for clause in clauses %}
+          <button class="palette" data-kind="CLAUSE" data-text="{{ clause }}">{{ clause }}</button>
+        {% endfor %}
+        <button class="palette" data-kind="NODE" data-text="(n)">(n)</button>
+        <button class="palette" data-kind="REL" data-text="-[:REL]->">-[:REL]-&gt;</button>
+        <button class="palette" data-kind="TOKEN" data-text="n.name">n.name</button>
+        {% for op in operators %}
+          <button class="palette" data-kind="TOKEN" data-text="{{ op }}">{{ op }}</button>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section>
+      <h2>Query Blocks</h2>
+      <ol id="blocks"></ol>
+      <div class="actions">
+        <button id="clear">Clear</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Templates</h2>
+      <ul>
+        {% for tpl in templates %}
+          <li><button class="template" data-template='{{ tpl|tojson }}'>{{ tpl.name }}</button></li>
+        {% endfor %}
+      </ul>
+
+      <h2>Wizard</h2>
+      <ul id="hints"></ul>
+    </section>
+  </main>
+
+  <section>
+    <h2>Generated Cypher</h2>
+    <pre id="query"></pre>
+  </section>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

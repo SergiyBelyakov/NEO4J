@@ -1,0 +1,8 @@
+body { font-family: Arial, sans-serif; margin: 1rem 2rem; background: #f7f7f7; }
+.grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 1rem; }
+section { background: white; border-radius: 8px; padding: 1rem; }
+.chips { display: flex; gap: .4rem; flex-wrap: wrap; }
+button { cursor: pointer; border: 1px solid #ccc; border-radius: 6px; background: #fafafa; padding: .4rem .7rem; }
+pre { background: #111; color: #9ef; min-height: 140px; padding: 1rem; border-radius: 6px; }
+ol li { margin-bottom: .35rem; }
+ol li button { margin-left: .6rem; }
